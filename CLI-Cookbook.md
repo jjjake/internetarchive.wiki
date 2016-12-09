@@ -35,3 +35,7 @@ A title could be added to this file's metadata like so:
       "crc32": "ed6f7a7a",
       "name": "hi.txt"
     }
+
+## Find top 10 hosts for each Item in a given collection (wide15 in this case)
+
+    ./ia search --itemlist "collection:wide00015" | parallel -j5 -k --no-notice 'echo {}; curl --header "Cookie: logged-in-sig=$(grep logged-in-sig ~/.config/ia.ini | awk '"'"'{print $NF}'"'"'); logged-in-user=$(grep logged-in-user ~/.config/ia.ini | awk '"'"'{print $NF}'"'"')" -Ls https://archive.org/download/{}/{}.cdx.gz | gunzip | cut -f1 -d")" | uniq -c | sort -nr | head -10; echo ""'
